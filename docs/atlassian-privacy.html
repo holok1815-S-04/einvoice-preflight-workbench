@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy & Zero-Egress Security Policy — Confluence AI Readiness Sanitizer</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #172b4d; }
+    .badge { display: inline-block; background: #e3fcef; color: #006644; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: 24px; margin-top: 12px; }
+    h2 { font-size: 18px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <span class="badge">Runs on Atlassian · Zero External Data Egress</span>
+  <h1>Privacy &amp; Data Security Policy — Confluence AI Readiness Sanitizer</h1>
+  <p><strong>Publisher:</strong> SnapSuite Labs (<code>holok1411@gmail.com</code>)<br/><strong>Last Updated:</strong> December 7, 2026</p>
+
+  <h2>1. Zero Data Egress Architecture</h2>
+  <p>Confluence AI Readiness Sanitizer executes 100% within Atlassian Forge hosted infrastructure (<em>Runs on Atlassian</em>). Its <code>manifest.yml</code> declares <strong>zero external network permissions</strong>. No Confluence page content, titles, user identifiers, or metadata ever leave Atlassian Cloud.</p>
+
+  <h2>2. Data Stored in Forge App Storage</h2>
+  <p>The app stores only pagination cursor tokens (<code>scan_cursor</code>) and aggregate hygiene scan timestamps/counts (<code>last_audit_summary</code>) inside encrypted tenant-isolated Atlassian Forge Storage (<code>storage:app</code>).</p>
+
+  <h2>3. Data Deletion &amp; Uninstallation</h2>
+  <p>Uninstalling the app from your Atlassian site immediately revokes all app scopes; stored Forge Storage metadata follows Atlassian Cloud standard tenant retention and deletion policies. For support inquiries, contact <a href="mailto:holok1411@gmail.com">holok1411@gmail.com</a>.</p>
+</body>
+</html>
