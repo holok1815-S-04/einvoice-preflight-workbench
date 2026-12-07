@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+scripts/
+shells/04-sniper-outreach/
+public/hk-fixes/

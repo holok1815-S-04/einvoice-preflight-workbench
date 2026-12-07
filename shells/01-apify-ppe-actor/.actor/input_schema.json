@@ -1,0 +1,40 @@
+{
+  "title": "Global E-Invoice & Marketplace Tax XML Preflight Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Target Regulatory Schema",
+      "type": "string",
+      "description": "Select Germany EN 16931 XRechnung 3.0, Saudi ZATCA Phase 2 UBL 2.1 + TLV QR + PIH, or Indonesia DJP Coretax 16-digit NPWP XML.",
+      "editor": "select",
+      "enum": ["DE_XRECHNUNG", "SA_ZATCA", "ID_CORETAX"],
+      "default": "ID_CORETAX"
+    },
+    "sellerNpwp": {
+      "title": "Seller 16-Digit NPWP (Indonesia Coretax mode)",
+      "type": "string",
+      "description": "Passed as string so leading zeros are never stripped by spreadsheet parsers.",
+      "editor": "textfield",
+      "prefill": "0123456789012345"
+    },
+    "records": {
+      "title": "Invoice / Marketplace Order Records",
+      "type": "array",
+      "description": "Batch of invoice or Shopee/TikTok Shop order objects. Free trial accounts are hard-capped at 5 records.",
+      "editor": "json",
+      "prefill": [
+        {
+          "platform": "SHOPEE_ID",
+          "orderId": "SP-20261207-001",
+          "orderDate": "2026-12-07",
+          "buyerNpwp": "0098765432109876",
+          "skuName": "Wireless Ergonomic Mouse",
+          "itemGrossIdr": 350000,
+          "sellerVoucherIdr": 20000
+        }
+      ]
+    }
+  },
+  "required": ["mode", "records"]
+}

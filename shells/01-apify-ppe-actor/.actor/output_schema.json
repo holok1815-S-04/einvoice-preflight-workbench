@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Validated E-Invoice & Tax XML Output",
+  "description": "Deterministic preflight results, EN 16931 / ZATCA Phase 2 / DJP Coretax XML strings, SHA-256 PIH chain hashes, and Base64 TLV QR codes.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Validated E-Invoice Dataset",
+      "description": "Dataset items containing preflight status and generated statutory XML.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

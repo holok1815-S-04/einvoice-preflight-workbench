@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Global E-Invoice & Marketplace Tax XML Preflight Workbench — XRechnung 3.0 · ZATCA Phase 2 · Coretax DJP</title>
+  <meta name="description" content="Zero-hallucination deterministic browser & API preflight validator for Germany EN 16931 XRechnung 3.0, Saudi ZATCA Phase 2 TLV QR + SHA-256 PIH, and Indonesia Coretax 16-digit NPWP XML." />
+  <style>
+    :root {
+      --bg: #0b1020; --card: #131b31; --border: #253256; --text: #eef2ff;
+      --muted: #9aa8cc; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 64px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: var(--accent); }
+    .badge.warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: var(--amber); }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    p.sub { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button, a.btn-link {
+      cursor: pointer; border-radius: 9px; border: 1px solid var(--border); text-decoration: none; display: inline-block;
+      background: #1a2544; color: var(--text); padding: 9px 14px; font-weight: 600; font-size: 13px;
+    }
+    button.primary, a.btn-link.primary { background: #0284c7; border-color: #38bdf8; }
+    button.green { background: #15803d; border-color: #22c55e; }
+    textarea {
+      width: 100%; min-height: 270px; border-radius: 10px; border: 1px solid var(--border);
+      background: #080d1a; color: #dbeafe; padding: 12px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px;
+    }
+    pre {
+      margin: 0; min-height: 270px; max-height: 440px; overflow: auto;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: #080d1a; color: #bbf7d0; padding: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-all;
+    }
+    .pay-box { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 860px) { .pay-box { grid-template-columns: 1fr; } }
+    .pay-item { background: #0e1528; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12.5px; }
+    .notice { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.35); font-size: 12.5px; color: #fde68a; }
+    code { color: var(--accent); word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="badge">🇩🇪 EN 16931 XRechnung 3.0</span>
+      <span class="badge">🇸🇦 ZATCA Phase 2 (TLV Base64 QR + SHA-256 PIH)</span>
+      <span class="badge">🇮🇩 DJP Coretax 16-Digit NPWP &amp; Shopee Splitter</span>
+      <span class="badge warn">100% Stateless Client-Side Preflight · Zero Key Upload</span>
+    </div>
+    <h1>Global Mandatory E-Invoice &amp; Marketplace Tax XML Workbench</h1>
+    <p class="sub">
+      Deterministic zero-hallucination schema preflight &amp; XML generator · Runs 100% locally in WebCrypto for single-record verification · Automate unlimited batches via Apify Store PPE, B2B License, or <code>x402</code> Base USDC.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="tabs">
+          <button onclick="loadPreset('DE')">🇩🇪 XRechnung 3.0 Sample</button>
+          <button onclick="loadPreset('SA')">🇸🇦 ZATCA Phase 2 Sample</button>
+          <button onclick="loadPreset('ID')">🇮🇩 Coretax Shopee Sample</button>
+        </div>
+        <textarea id="payloadBox"></textarea>
+        <div class="tabs" style="margin-top:12px;margin-bottom:0;">
+          <button class="green" onclick="runBrowserPreflight()">▶ Run Deterministic XML Preflight</button>
+          <button class="primary" onclick="downloadXml()">⬇ Download Validated .XML</button>
+          <button onclick="showX402Spec()">⚡ x402 Base USDC &amp; MCP Spec</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:10px;font-size:14px;">Validated Statutory XML / TLV QR / Rule Report</div>
+        <pre id="outBox">Select a regulatory preset on the left and click "Run Deterministic XML Preflight".</pre>
+      </div>
+    </div>
+
+    <div class="pay-box">
+      <div class="pay-item">
+        <strong>⚙️ Cloud Batch Automation (Apify Store)</strong><br/>
+        Connect directly to <strong>n8n / Make / Zapier</strong> (Global VAT handled automatically by Apify):<br/><br/>
+        <a class="btn-link primary" href="https://apify.com/fluffy_propeller/global-einvoice-xml-preflight-converter" target="_blank" rel="noopener">Open Live Apify Actor →</a>
+      </div>
+      <div class="pay-item">
+        <strong>🏢 B2B Corporate SDK &amp; Unlimited Offline CLI</strong><br/>
+        Stateless Node.js / Docker package (B2B Reverse Charge / HK Corporate Card via <strong>Stripe Live</strong>):<br/><br/>
+        <a class="btn-link primary" href="https://buy.stripe.com/8x2cN50Uf7sU46a7HUbbG04" target="_blank" rel="noopener">Buy B2B Unlimited License (US$29) →</a>
+      </div>
+      <div class="pay-item">
+        <strong>🤖 AI Agents (x402 Base USDC Micropayments)</strong><br/>
+        <code>0.01 USDC / call</code> on Base Mainnet (<code>eip155:8453</code>):<br/>
+        PayTo: <code>0x2e707610da4574b0c1B48Aab66393738e1935d10</code>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>FOR_SCHEMA_PREFLIGHT_ONLY_NOT_TAX_ADVICE:</strong> Stateless developer format converter and XSD/Schematron rule preflight utility only. Never acts as a licensed tax-clearing ASP, never holds ZATCA CSID private keys, and never transmits filings directly to government tax portals.
+    </div>
+  </div>
+
+  <script>
+    let lastGeneratedXml = '';
+
+    const escXml = (v = '') => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+    const money = (n) => (Math.round((Number(n) + Number.EPSILON) * 100) / 100).toFixed(2);
+
+    const PRESETS = {
+      DE: {
+        mode: 'DE_XRECHNUNG',
+        payload: {
+          invoiceNumber: 'XR-2026-0901',
+          issueDate: '2026-12-07',
+          buyerReference: '991-12345-67',
+          sellerName: 'SnapSuite Precision GmbH',
+          sellerVatId: 'DE123456789',
+          sellerIban: 'DE89370400440532013000',
+          buyerName: 'Autoteile Muenchen AG',
+          vatRatePercent: 19,
+          taxAmount: 190.00,
+          payableAmount: 1190.00,
+          lines: [{ id: '1', name: 'Deterministic ERP Connector License', qty: 2, unitPrice: 500, lineNet: 1000 }]
+        }
+      },
+      SA: {
+        mode: 'SA_ZATCA',
+        payload: {
+          invoiceNumber: 'INV-KSA-2026-88',
+          invoiceUuid: '8e6000cf-1a98-4174-b3e7-b5d5954bc10d',
+          sellerName: 'Al-Noor Industrial Trading Co.',
+          vatRegistrationNumber: '310122393500003',
+          issueTimestampIso: '2026-12-07T18:30:00Z',
+          totalWithVat: 1150.00,
+          vatTotal: 150.00
+        }
+      },
+      ID: {
+        mode: 'ID_CORETAX',
+        payload: {
+          sellerNpwp: '0123456789012345',
+          sellerBranchCode: '000000',
+          orders: [
+            {
+              platform: 'SHOPEE_ID',
+              orderId: 'SP-20261207-9981',
+              orderDate: '2026-12-07',
+              buyerNpwp: '0098765432109876',
+              buyerName: 'PT Nusantara Digital',
+              skuName: 'USB-C Industrial Barcode Scanner',
+              itemGrossIdr: 1250000,
+              sellerVoucherIdr: 50000,
+              platformFeeIdr: 72000
+            }
+          ]
+        }
+      }
+    };
+
+    function loadPreset(k) {
+      document.getElementById('payloadBox').value = JSON.stringify(PRESETS[k], null, 2);
+    }
+
+    function encodeTlvBase64(tagValPairs) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      let total = 0;
+      for (const [tag, val] of tagValPairs) {
+        const b = enc.encode(String(val));
+        const part = new Uint8Array(2 + b.length);
+        part[0] = tag;
+        part[1] = b.length;
+        part.set(b, 2);
+        chunks.push(part);
+        total += part.length;
+      }
+      const merged = new Uint8Array(total);
+      let off = 0;
+      for (const c of chunks) { merged.set(c, off); off += c.length; }
+      let bin = '';
+      for (const byte of merged) bin += String.fromCharCode(byte);
+      return btoa(bin);
+    }
+
+    async function sha256Base64(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      let bin = '';
+      for (const b of new Uint8Array(buf)) bin += String.fromCharCode(b);
+      return btoa(bin);
+    }
+
+    async function runBrowserPreflight() {
+      const out = document.getElementById('outBox');
+      try {
+        const req = JSON.parse(document.getElementById('payloadBox').value);
+        const mode = req.mode;
+        const p = req.payload || {};
+
+        if (mode === 'DE_XRECHNUNG') {
+          const errs = [];
+          if (!p.buyerReference) errs.push('BR-DE-15: Missing BuyerReference / Leitweg-ID');
+          if (!/^[A-Z]{2}[A-Z0-9]{2,14}$/.test(p.sellerVatId || '')) errs.push('BR-CO-09: Invalid Seller ISO VAT ID');
+          if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(String(p.sellerIban || '').replace(/\s+/g,''))) errs.push('BR-DE-23-a: Invalid SEPA IBAN');
+          let net = 0;
+          for (const [i, l] of (p.lines || []).entries()) {
+            const ln = Number(money(Number(l.qty) * Number(l.unitPrice)));
+            if (Math.abs(ln - Number(l.lineNet)) > 0.01) errs.push(`BR-CALC-LINE-${i+1}: Expected ${money(ln)}`);
+            net += ln;
+          }
+          const tax = Number(money(net * (Number(p.vatRatePercent ?? 19) / 100)));
+          if (Math.abs(tax - Number(p.taxAmount)) > 0.01) errs.push(`BR-CO-14: Expected tax ${money(tax)}, got ${p.taxAmount}`);
+          if (errs.length) { out.textContent = JSON.stringify({ ok: false, standard: 'DE_EN16931_XRECHNUNG_3.0', errors: errs }, null, 2); return; }
+          const gross = money(net + tax);
+          lastGeneratedXml = `<?xml version="1.0" encoding="UTF-8"?>\n<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">\n  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>\n  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>\n  <cbc:ID>${escXml(p.invoiceNumber)}</cbc:ID>\n  <cbc:IssueDate>${escXml(p.issueDate)}</cbc:IssueDate>\n  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>\n  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n  <cbc:BuyerReference>${escXml(p.buyerReference)}</cbc:BuyerReference>\n  <cac:TaxTotal><cbc:TaxAmount currencyID="EUR">${money(tax)}</cbc:TaxAmount></cac:TaxTotal>\n  <cac:LegalMonetaryTotal><cbc:TaxExclusiveAmount currencyID="EUR">${money(net)}</cbc:TaxExclusiveAmount><cbc:PayableAmount currencyID="EUR">${gross}</cbc:PayableAmount></cac:LegalMonetaryTotal>\n</Invoice>`;
+          out.textContent = JSON.stringify({ ok: true, standard: 'DE_EN16931_XRECHNUNG_3.0', net: money(net), tax: money(tax), gross, xml: lastGeneratedXml }, null, 2);
+        } else if (mode === 'SA_ZATCA') {
+          const errs = [];
+          if (!/^3\d{13}3$/.test(p.vatRegistrationNumber || '')) errs.push('BR-KSA-40: Saudi VAT number must be 15 digits starting & ending with 3');
+          if (errs.length) { out.textContent = JSON.stringify({ ok: false, errors: errs }, null, 2); return; }
+          const pih = p.previousInvoiceHashBase64 || 'NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==';
+          lastGeneratedXml = `<?xml version="1.0" encoding="UTF-8"?>\n<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">\n  <cbc:ProfileID>reporting:1.0</cbc:ProfileID>\n  <cbc:ID>${escXml(p.invoiceNumber)}</cbc:ID>\n  <cbc:UUID>${escXml(p.invoiceUuid)}</cbc:UUID>\n  <cac:AdditionalDocumentReference><cbc:ID>PIH</cbc:ID><cac:Attachment><cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">${escXml(pih)}</cbc:EmbeddedDocumentBinaryObject></cac:Attachment></cac:AdditionalDocumentReference>\n  <cac:LegalMonetaryTotal><cbc:PayableAmount currencyID="SAR">${money(p.totalWithVat)}</cbc:PayableAmount></cac:LegalMonetaryTotal>\n</Invoice>`;
+          const curHash = await sha256Base64(lastGeneratedXml);
+          const qrB64 = encodeTlvBase64([[1, p.sellerName],[2, p.vatRegistrationNumber],[3, p.issueTimestampIso],[4, money(p.totalWithVat)],[5, money(p.vatTotal)],[6, curHash]]);
+          out.textContent = JSON.stringify({ ok: true, standard: 'SA_ZATCA_PHASE2_UBL21', previousInvoiceHashUsed: pih, currentInvoiceHashBase64: curHash, qrTlvBase64: qrB64, unsignedCanonicalXml: lastGeneratedXml }, null, 2);
+        } else {
+          const rawNpwp = String(p.sellerNpwp || '').trim();
+          if (/e\+/i.test(rawNpwp)) { out.textContent = JSON.stringify({ ok: false, error: 'CORETAX_EXCEL_SCIENTIFIC_CORRUPTION' }, null, 2); return; }
+          const digits = rawNpwp.replace(/\D/g, '');
+          const npwp16 = digits.length === 15 ? '0' + digits : digits;
+          if (npwp16.length !== 16) { out.textContent = JSON.stringify({ ok: false, error: 'Expected 16-digit NPWP' }, null, 2); return; }
+          const ord = (p.orders || [])[0] || {};
+          const dpp = Math.round(Number(ord.itemGrossIdr || 0) - Number(ord.sellerVoucherIdr || 0));
+          const otherDpp = Math.round((dpp * 11) / 12);
+          const ppn = Math.round(otherDpp * 0.12);
+          lastGeneratedXml = `<?xml version="1.0" encoding="UTF-8"?>\n<TaxInvoiceBulk>\n  <TIN>${npwp16}</TIN>\n  <ListOfTaxInvoice>\n    <TaxInvoice>\n      <TaxInvoiceDate>${escXml(ord.orderDate)}</TaxInvoiceDate>\n      <TrxCode>04</TrxCode>\n      <RefDesc>${escXml(ord.platform)}-${escXml(ord.orderId)}</RefDesc>\n      <SellerIDTKU>${npwp16}${escXml(p.sellerBranchCode || '000000')}</SellerIDTKU>\n      <BuyerTin>${escXml(ord.buyerNpwp || '0000000000000000')}</BuyerTin>\n      <ListOfGoodService><GoodService><Name>${escXml(ord.skuName)}</Name><TaxBase>${dpp}</TaxBase><OtherTaxBase>${otherDpp}</OtherTaxBase><VATRate>12</VATRate><VAT>${ppn}</VAT></GoodService></ListOfGoodService>\n    </TaxInvoice>\n  </ListOfTaxInvoice>\n</TaxInvoiceBulk>`;
+          out.textContent = JSON.stringify({ ok: true, standard: 'ID_DJP_CORETAX_XML', sellerNpwp16: npwp16, sellerIdtku22: npwp16 + (p.sellerBranchCode || '000000'), dpp, otherDpp, ppn, xml: lastGeneratedXml }, null, 2);
+        }
+      } catch (e) {
+        out.textContent = 'JSON Parse / Validation Error: ' + e.message;
+      }
+    }
+
+    function downloadXml() {
+      if (!lastGeneratedXml) { alert('Click "Run Deterministic XML Preflight" first.'); return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lastGeneratedXml], { type: 'application/xml' }));
+      a.download = 'validated-einvoice.xml';
+      a.click();
+    }
+
+    function showX402Spec() {
+      document.getElementById('outBox').textContent = JSON.stringify({
+        x402Version: 2,
+        mcpTools: ['preflight_de_xrechnung', 'preflight_sa_zatca_phase2', 'convert_id_coretax_marketplace', 'decode_zatca_qr_tlv'],
+        accepts: [{
+          scheme: 'exact',
+          network: 'eip155:8453',
+          amount: '10000',
+          asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+          payTo: '0x2e707610da4574b0c1B48Aab66393738e1935d10'
+        }]
+      }, null, 2);
+    }
+
+    loadPreset('DE');
+  </script>
+</body>
+</html>

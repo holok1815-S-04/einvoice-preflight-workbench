@@ -1,0 +1,7 @@
+{
+  "compliant-record-generated": {
+    "eventTitle": "Compliant Tax XML Record Generated",
+    "eventDescription": "Charged strictly once per valid invoice/order that passes deterministic EN 16931 / ZATCA Phase 2 / DJP Coretax preflight checks. Invalid or failed rows are never charged.",
+    "eventPriceUsd": 0.01
+  }
+}

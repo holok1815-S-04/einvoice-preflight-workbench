@@ -1,0 +1,33 @@
+modules:
+  scheduledTrigger:
+    - key: daily-ai-readiness-scan
+      function: sanitizeStaleDocs
+      interval: day
+  confluence:globalPage:
+    - key: ai-readiness-dashboard
+      function: renderDashboardSummary
+      title: AI Readiness & Stale-Doc Sanitizer
+      route: ai-readiness-sanitizer
+  function:
+    - key: sanitizeStaleDocs
+      handler: index.sanitizeStaleDocs
+    - key: renderDashboardSummary
+      handler: index.renderDashboardSummary
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs20.x
+  licensing:
+    enabled: true
+
+permissions:
+  scopes:
+    - read:page:confluence
+    - write:page:confluence
+    - read:label:confluence
+    - write:label:confluence
+    - storage:app
+  # STRICT ZERO-EGRESS RULE: No `external:` block is declared.
+  # Zero external fetch/network egress guarantees eligibility for the "Runs on Atlassian" badge
+  # and 0% Atlassian Marketplace commission on the first US$1,000,000 in Paid-via-Atlassian revenue.

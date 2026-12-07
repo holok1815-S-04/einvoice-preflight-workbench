@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "global-einvoice-xml-preflight-converter",
+  "title": "Global E-Invoice & Tax XML Converter (XRechnung / ZATCA / Coretax)",
+  "description": "Deterministic stateless CSV/JSON to Germany XRechnung 3.0 (EN 16931), Saudi ZATCA Phase 2 (TLV Base64 QR + SHA-256 PIH), and Indonesia Coretax 16-digit NPWP XML converter. Free trial capped at 5 records; Pay-Per-Event charges only on valid compliant records.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "payPerEvent": "./pay_per_event.json"
+}

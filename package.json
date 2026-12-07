@@ -1,0 +1,12 @@
+{
+  "name": "compliance-cashflow-engine",
+  "version": "1.0.0",
+  "description": "One-Core Four-Shells Deterministic Global E-Invoice Preflight, Apify PPE, x402 Base USDC MCP Gateway, Atlassian Forge Sanitizer & Sniper Kit",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/compliance-cashflow.test.mjs",
+    "scan:hk": "node --use-system-ca shells/04-sniper-outreach/hk-broken-cta-hunter.mjs"
+  }
+}
