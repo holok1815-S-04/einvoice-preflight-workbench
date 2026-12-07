@@ -5,19 +5,21 @@ modules:
       interval: day
   confluence:globalPage:
     - key: ai-readiness-dashboard
-      function: renderDashboardSummary
+      resource: dashboard-ui
       title: AI Readiness & Stale-Doc Sanitizer
       route: ai-readiness-sanitizer
   function:
     - key: sanitizeStaleDocs
       handler: index.sanitizeStaleDocs
-    - key: renderDashboardSummary
-      handler: index.renderDashboardSummary
+
+resources:
+  - key: dashboard-ui
+    path: static/dashboard
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/3e5a6886-d0bb-4920-8764-6e174ffd0e74
   runtime:
-    name: nodejs20.x
+    name: nodejs22.x
   licensing:
     enabled: true
 

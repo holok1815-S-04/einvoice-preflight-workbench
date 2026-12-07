@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confluence AI Readiness & Stale-Doc Sanitizer</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; color: #172b4d; background: #ffffff; }
+    .badge { display: inline-block; background: #e3fcef; color: #006644; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .card { border: 1px solid #dfe1e6; border-radius: 10px; padding: 18px; margin-top: 16px; background: #fafbfc; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    p { color: #42526e; font-size: 14px; line-height: 1.5; margin: 6px 0; }
+    code { background: #ebecf0; padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <span class="badge">Runs on Atlassian · Zero External Egress</span>
+  <h1>Confluence AI Readiness &amp; Stale-Doc Sanitizer</h1>
+  <p>Automatically audits Confluence spaces in 25-page cursor batches and tags outdated (&gt;180 days) or deprecated SOPs with <code>ai-exclude-stale</code> so Atlassian Rovo and Enterprise RAG pipelines never hallucinate on obsolete documentation.</p>
+  <div class="card">
+    <strong>Scheduled Trigger Status:</strong> Active (Daily Zero-Egress Background Hygiene Scan)<br/>
+    <p>All page evaluation and cursor state stays 100% inside Atlassian Forge Storage with zero external network permissions.</p>
+  </div>
+</body>
+</html>
