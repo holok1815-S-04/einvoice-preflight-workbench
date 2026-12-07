@@ -1,6 +1,7 @@
 name = "compliance-x402-mcp-gateway"
 main = "src/worker.mjs"
-compatibility_date = "2026-01-01"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
 
 [vars]
 FOUNDER_BASE_WALLET = "0x2e707610da4574b0c1B48Aab66393738e1935d10"
